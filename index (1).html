@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064b48">
+  <meta name="description" content="مسكه — مخمريات بروائح مميزة ولمسة من الفخامة. اكتشف سوفاج، يارا، شمس الإمارات، وإسكاندل.">
+  <title>مسكه | المخمريات</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Cairo font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mascka: {
+              green: '#064b48',
+              deep: '#033b39',
+              gold: '#e8bf45',
+              gold2: '#c99a2e',
+              cream: '#fbf8ef',
+              ink: '#193b38'
+            }
+          },
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          boxShadow: {
+            soft: '0 18px 50px rgba(4, 62, 58, .10)',
+            gold: '0 12px 28px rgba(201, 154, 46, .22)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', sans-serif; }
+    .hero-pattern {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(232,191,69,.16), transparent 27%),
+        radial-gradient(circle at 85% 80%, rgba(232,191,69,.12), transparent 25%),
+        linear-gradient(135deg, #033b39 0%, #064b48 58%, #0a5a54 100%);
+    }
+    .gold-line { background: linear-gradient(90deg, transparent, #e8bf45, transparent); }
+    .product-art {
+      background:
+        radial-gradient(ellipse at 50% 82%, rgba(232,191,69,.22), transparent 34%),
+        linear-gradient(145deg, #f8f4e8, #eee6d3);
+    }
+    .bottle {
+      position: relative;
+      width: 94px; height: 130px;
+      border-radius: 22px 22px 18px 18px;
+      background: linear-gradient(100deg, rgba(255,255,255,.85), rgba(255,255,255,.22) 34%, rgba(7,75,71,.14) 70%, rgba(255,255,255,.6));
+      border: 2px solid rgba(201,154,46,.65);
+      box-shadow: 0 16px 22px rgba(35,54,43,.18), inset 0 0 18px rgba(255,255,255,.8);
+    }
+    .bottle:before {
+      content: ''; position: absolute; width: 42px; height: 15px; top: -17px; left: 24px;
+      border-radius: 5px 5px 2px 2px; background: linear-gradient(90deg,#b8892d,#f4d66c,#b8892d);
+      border: 1px solid #bd9236;
+    }
+    .bottle:after {
+      content: ''; position: absolute; inset: 38px 8px 14px; border-radius: 8px;
+      background: linear-gradient(135deg, rgba(232,191,69,.48), rgba(6,75,72,.08));
+      border: 1px solid rgba(255,255,255,.65);
+    }
+    .bottle-label {
+      position:absolute; z-index:2; top:58px; left:8px; right:8px; padding:5px 2px;
+      color:#064b48; background:rgba(255,250,231,.82); border:1px solid rgba(201,154,46,.6);
+      font-size:10px; font-weight:900; text-align:center; letter-spacing:.3px;
+    }
+    .nav-link { transition: color .2s ease; }
+    .nav-link:hover { color: #e8bf45; }
+    .reveal { animation: rise .7s ease both; }
+    @keyframes rise { from {opacity:0; transform:translateY(18px)} to {opacity:1; transform:translateY(0)} }
+    .menu-open { display:flex !important; }
+    input, select, textarea { outline: none; }
+    input:focus, select:focus, textarea:focus { border-color:#c99a2e !important; box-shadow:0 0 0 3px rgba(232,191,69,.16); }
+  </style>
+</head>
+
+<body class="bg-mascka-cream text-mascka-ink">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-mascka-green/95 text-white backdrop-blur-lg">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
+      <a href="#home" class="flex items-center gap-3" aria-label="مسكه - الصفحة الرئيسية">
+        <img src="logo.png" alt="شعار مسكه" class="h-12 w-12 rounded-full border border-mascka-gold/70 bg-mascka-green object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="hidden h-12 w-12 place-items-center rounded-full border border-mascka-gold text-lg font-black text-mascka-gold">م</span>
+        <span>
+          <span class="block text-xl font-extrabold tracking-wide">مسكه</span>
+          <span class="block text-[10px] tracking-[.22em] text-mascka-gold">العطر الذي يشبهك</span>
+        </span>
+      </a>
+
+      <nav id="desktopNav" class="hidden items-center gap-8 text-sm font-semibold md:flex">
+        <a class="nav-link" href="#home">الرئيسية</a>
+        <a class="nav-link" href="#collection">المخمريات</a>
+        <a class="nav-link" href="#about">عن مسكه</a>
+        <a class="nav-link" href="#order">اطلب الآن</a>
+      </nav>
+
+      <a href="#order" class="hidden rounded-full bg-mascka-gold px-5 py-2.5 text-sm font-extrabold text-mascka-deep shadow-gold transition hover:-translate-y-0.5 hover:bg-yellow-300 sm:inline-flex">اطلب العطر</a>
+      <button id="menuBtn" class="rounded-lg border border-white/20 p-2 text-mascka-gold md:hidden" aria-label="فتح القائمة" aria-expanded="false">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="mobileNav" class="hidden flex-col gap-4 border-t border-white/10 px-5 py-4 text-sm font-semibold md:hidden">
+      <a href="#home">الرئيسية</a><a href="#collection">المخمريات</a><a href="#about">عن مسكه</a><a href="#order">اطلب الآن</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Main banner -->
+    <section id="home" class="hero-pattern relative overflow-hidden text-white">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-mascka-gold/20"></div>
+      <div class="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full border border-mascka-gold/20"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:px-8 md:py-24">
+        <div class="reveal relative z-10">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-mascka-gold/40 bg-white/5 px-4 py-2 text-xs font-bold text-mascka-gold">
+            <span class="h-2 w-2 rounded-full bg-mascka-gold"></span> لمسة فخامة تدوم
+          </div>
+          <h1 class="max-w-2xl text-4xl font-black leading-[1.45] md:text-6xl">خلي عطرك <span class="text-mascka-gold">يحكي عنك</span></h1>
+          <p class="mt-5 max-w-xl text-base leading-8 text-white/80 md:text-lg">اكتشف عالم مخمريات مسكه، روائح مختارة بعناية لترافق حضورك وتترك انطباعاً لا يُنسى.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#order" class="rounded-full bg-mascka-gold px-7 py-3.5 font-extrabold text-mascka-deep shadow-gold transition hover:-translate-y-1 hover:bg-yellow-300">اطلب العطر</a>
+            <a href="#collection" class="rounded-full border border-white/40 px-7 py-3.5 font-bold text-white transition hover:border-mascka-gold hover:text-mascka-gold">اكتشف المخمريات</a>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-7 border-t border-white/15 pt-6 text-sm">
+            <div><span class="block text-2xl font-black text-mascka-gold">4</span><span class="text-white/70">روائح مميزة</span></div>
+            <div><span class="block text-2xl font-black text-mascka-gold">مسكه</span><span class="text-white/70">ذوق يليق بك</span></div>
+          </div>
+        </div>
+
+        <div class="relative mx-auto flex w-full max-w-md items-center justify-center py-8">
+          <div class="absolute h-72 w-72 rounded-full border border-mascka-gold/30 md:h-96 md:w-96"></div>
+          <div class="absolute h-60 w-60 rounded-full border border-mascka-gold/20 md:h-80 md:w-80"></div>
+          <div class="relative flex h-72 w-72 items-center justify-center rounded-full border-[7px] border-mascka-gold/80 bg-gradient-to-br from-[#0d625b] to-[#032f2e] shadow-2xl md:h-96 md:w-96">
+            <div class="absolute inset-3 rounded-full border border-mascka-gold/40"></div>
+            <div class="relative flex flex-col items-center">
+              <svg class="mb-4 h-20 w-20 text-mascka-gold md:h-24 md:w-24" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M50 76C15 72 14 39 50 15c36 24 35 57 0 61Z"/><path d="M50 76C29 51 31 30 50 15c19 15 21 36 0 61ZM50 76C12 56 9 42 13 32c20 0 32 16 37 44ZM50 76c38-20 41-34 37-44-20 0-32 16-37 44Z"/><path d="M50 15v61"/></svg>
+              <span class="text-5xl font-black tracking-wide text-mascka-gold md:text-6xl">مسكه</span>
+              <span class="mt-3 text-sm font-semibold tracking-[.35em] text-white/80">المخمريات</span>
+              <span class="mt-5 h-1 w-24 rounded-full bg-mascka-gold"></span>
+            </div>
+          </div>
+          <span class="absolute -left-1 top-10 rounded-full border border-mascka-gold/50 bg-mascka-deep/80 px-4 py-2 text-xs font-bold text-mascka-gold">أناقة • ثبات • تميّز</span>
+          <span class="absolute -bottom-1 right-0 rounded-full bg-mascka-gold px-4 py-2 text-xs font-extrabold text-mascka-deep">اختاري رائحتك</span>
+        </div>
+      </div>
+      <div class="gold-line h-px w-full"></div>
+    </section>
+
+    <!-- Collection -->
+    <section id="collection" class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+      <div class="mx-auto mb-12 max-w-2xl text-center">
+        <span class="text-sm font-extrabold tracking-widest text-mascka-gold2">COLLECTION</span>
+        <h2 class="mt-2 text-3xl font-black text-mascka-green md:text-4xl">أنواع المخمريات</h2>
+        <p class="mt-4 leading-8 text-mascka-ink/65">اختاري من روائح مسكه ما يعبر عن ذوقك ويكمل إطلالتك.</p>
+        <div class="mx-auto mt-5 h-1 w-20 rounded-full bg-mascka-gold"></div>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="group overflow-hidden rounded-3xl border border-[#e9e1cd] bg-white shadow-soft transition duration-300 hover:-translate-y-2">
+          <div class="product-art relative flex h-56 items-center justify-center overflow-hidden">
+            <span class="absolute right-4 top-4 rounded-full bg-mascka-green px-3 py-1 text-[11px] font-bold text-mascka-gold">مخمريّة</span>
+            <div class="bottle"><div class="bottle-label">SAUVAGE</div></div>
+            <div class="absolute bottom-3 left-4 text-xs font-bold text-mascka-green/60">01 / مسكه</div>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-black text-mascka-green">سوفاج</h3>
+            <p class="mt-2 min-h-12 text-sm leading-6 text-gray-500">رائحة جريئة بطابع أنيق وحضور مميز.</p>
+            <button data-product="سوفاج" class="mt-5 w-full rounded-full border border-mascka-gold px-5 py-3 text-sm font-extrabold text-mascka-green transition hover:bg-mascka-gold">اطلب عرض سعر 100 ج.م</button>
+          </div>
+        </article>
+
+        <article class="group overflow-hidden rounded-3xl border border-[#e9e1cd] bg-white shadow-soft transition duration-300 hover:-translate-y-2">
+          <div class="product-art relative flex h-56 items-center justify-center overflow-hidden">
+            <span class="absolute right-4 top-4 rounded-full bg-mascka-green px-3 py-1 text-[11px] font-bold text-mascka-gold">مخمريّة</span>
+            <div class="bottle"><div class="bottle-label">YARA</div></div>
+            <div class="absolute bottom-3 left-4 text-xs font-bold text-mascka-green/60">02 / مسكه</div>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-black text-mascka-green">يارا</h3>
+            <p class="mt-2 min-h-12 text-sm leading-6 text-gray-500">لمسة ناعمة وحلوة لمحبات الروائح الهادئة.</p>
+            <button data-product="يارا" class="mt-5 w-full rounded-full border border-mascka-gold px-5 py-3 text-sm font-extrabold text-mascka-green transition hover:bg-mascka-gold">اطلب عرض سعر 100 ج.م</button>
+          </div>
+        </article>
+
+        <article class="group overflow-hidden rounded-3xl border border-[#e9e1cd] bg-white shadow-soft transition duration-300 hover:-translate-y-2">
+          <div class="product-art relative flex h-56 items-center justify-center overflow-hidden">
+            <span class="absolute right-4 top-4 rounded-full bg-mascka-green px-3 py-1 text-[11px] font-bold text-mascka-gold">مخمريّة</span>
+            <div class="bottle"><div class="bottle-label">SHAMS</div></div>
+            <div class="absolute bottom-3 left-4 text-xs font-bold text-mascka-green/60">03 / مسكه</div>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-black text-mascka-green">شمس الإمارات</h3>
+            <p class="mt-2 min-h-12 text-sm leading-6 text-gray-500">نفحات دافئة تمنحك إحساساً بالفخامة.</p>
+            <button data-product="شمس الإمارات" class="mt-5 w-full rounded-full border border-mascka-gold px-5 py-3 text-sm font-extrabold text-mascka-green transition hover:bg-mascka-gold">اطلب عرض سعر 100 ج.م</button>
+          </div>
+        </article>
+
+        <article class="group overflow-hidden rounded-3xl border border-[#e9e1cd] bg-white shadow-soft transition duration-300 hover:-translate-y-2">
+          <div class="product-art relative flex h-56 items-center justify-center overflow-hidden">
+            <span class="absolute right-4 top-4 rounded-full bg-mascka-green px-3 py-1 text-[11px] font-bold text-mascka-gold">مخمريّة</span>
+            <div class="bottle"><div class="bottle-label">SCANDAL</div></div>
+            <div class="absolute bottom-3 left-4 text-xs font-bold text-mascka-green/60">04 / مسكه</div>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-black text-mascka-green">إسكاندل</h3>
+            <p class="mt-2 min-h-12 text-sm leading-6 text-gray-500">اختيار لافت يترك بصمة خاصة أينما كنت.</p>
+            <button data-product="إسكاندل" class="mt-5 w-full rounded-full border border-mascka-gold px-5 py-3 text-sm font-extrabold text-mascka-green transition hover:bg-mascka-gold">اطلب عرض سعر 100 ج.م</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Brand story -->
+    <section id="about" class="bg-white py-16 md:py-20">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2 md:px-8">
+        <div class="relative mx-auto flex h-72 w-full max-w-lg items-center justify-center overflow-hidden rounded-[2rem] bg-mascka-green hero-pattern">
+          <div class="absolute h-56 w-56 rounded-full border border-mascka-gold/40"></div>
+          <div class="absolute h-44 w-44 rounded-full border border-mascka-gold/30"></div>
+          <div class="relative text-center">
+            <div class="text-5xl font-black text-mascka-gold">مسكه</div>
+            <div class="mt-3 text-sm tracking-[.3em] text-white">رائحتك.. حكايتك</div>
+            <div class="mx-auto mt-5 h-1 w-16 rounded-full bg-mascka-gold"></div>
+          </div>
+        </div>
+        <div>
+          <span class="text-sm font-extrabold tracking-widest text-mascka-gold2">OUR STORY</span>
+          <h2 class="mt-2 text-3xl font-black text-mascka-green md:text-4xl">تفاصيل صغيرة.. أثر كبير</h2>
+          <p class="mt-5 leading-9 text-gray-600">في مسكه نؤمن أن الرائحة الجميلة جزء من حضورك. لذلك جمعنا لك تشكيلة من المخمريات لتختاري الرائحة الأقرب لشخصيتك ومناسباتك.</p>
+          <div class="mt-7 grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-mascka-cream p-4"><span class="text-2xl text-mascka-gold2">✦</span><p class="mt-2 font-extrabold text-mascka-green">ذوق مميز</p><p class="mt-1 text-xs text-gray-500">روائح متنوعة تناسب ذوقك</p></div>
+            <div class="rounded-2xl bg-mascka-cream p-4"><span class="text-2xl text-mascka-gold2">✧</span><p class="mt-2 font-extrabold text-mascka-green">لمسة فخامة</p><p class="mt-1 text-xs text-gray-500">أناقة في كل تفصيلة</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order / quote form -->
+    <section id="order" class="hero-pattern relative overflow-hidden py-16 text-white md:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-2 md:px-8">
+        <div class="self-center">
+          <span class="text-sm font-extrabold tracking-widest text-mascka-gold">YOUR ORDER</span>
+          <h2 class="mt-3 text-3xl font-black leading-relaxed md:text-4xl">اختاري مخمريتك..<br><span class="text-mascka-gold">ونحن بانتظار طلبك</span></h2>
+          <p class="mt-5 max-w-lg leading-8 text-white/75">املئي البيانات وسنجهز رسالة طلبك على واتساب. يمكنك أيضاً التواصل معنا مباشرة للاستفسار عن التفاصيل.</p>
+          <div class="mt-8 space-y-4 text-sm">
+            <a href="https://wa.me/249913087377" target="_blank" rel="noopener" class="flex items-center gap-3 text-white transition hover:text-mascka-gold">
+              <span class="grid h-10 w-10 place-items-center rounded-full border border-mascka-gold/50 text-mascka-gold">☎</span>
+              <span><b class="block">واتساب</b><span dir="ltr">+249 913 087 377</span></span>
+            </a>
+            <a href="https://www.instagram.com/mascka.83135911?fqnt=MTNxNzlzbmY3ZnJhNg==" target="_blank" rel="noopener" class="flex items-center gap-3 text-white transition hover:text-mascka-gold">
+              <span class="grid h-10 w-10 place-items-center rounded-full border border-mascka-gold/50 text-mascka-gold">◎</span>
+              <span><b class="block">إنستغرام</b><span dir="ltr">@mascka.83135911</span></span>
+            </a>
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-full border border-mascka-gold/50 text-mascka-gold">⌖</span>
+              <span><b class="block">العنوان</b>المنيا</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[2rem] bg-white p-6 text-mascka-ink shadow-2xl md:p-8">
+          <div class="mb-6">
+            <h3 class="text-2xl font-black text-mascka-green">نموذج طلب عرض السعر</h3>
+            <p class="mt-2 text-sm text-gray-500">أدخلي بياناتك وسيتم إرسال الطلب عبر واتساب.</p>
+          </div>
+          <form id="orderForm" class="space-y-4">
+            <div>
+              <label for="customerName" class="mb-2 block text-sm font-bold">الاسم</label>
+              <input id="customerName" name="name" required placeholder="اكتبي اسمك" class="w-full rounded-xl border border-gray-200 bg-[#fffdf8] px-4 py-3 text-sm">
+            </div>
+            <div>
+              <label for="customerPhone" class="mb-2 block text-sm font-bold">رقم الهاتف</label>
+              <input id="customerPhone" name="phone" required type="tel" placeholder="رقم التواصل" class="w-full rounded-xl border border-gray-200 bg-[#fffdf8] px-4 py-3 text-sm" dir="ltr">
+            </div>
+            <div>
+              <label for="product" class="mb-2 block text-sm font-bold">اختاري نوع المخمرية</label>
+              <select id="product" name="product" required class="w-full rounded-xl border border-gray-200 bg-[#fffdf8] px-4 py-3 text-sm">
+                <option value="">حددي النوع</option>
+                <option>سوفاج</option><option>يارا</option><option>شمس الإمارات</option><option>إسكاندل</option>
+              </select>
+            </div>
+            <div>
+              <label for="quantity" class="mb-2 block text-sm font-bold">الكمية</label>
+              <select id="quantity" name="quantity" class="w-full rounded-xl border border-gray-200 bg-[#fffdf8] px-4 py-3 text-sm">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5 أو أكثر</option>
+              </select>
+            </div>
+            <div>
+              <label for="notes" class="mb-2 block text-sm font-bold">ملاحظات إضافية (اختياري)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="أي تفاصيل تحبي تضيفيها..." class="w-full resize-y rounded-xl border border-gray-200 bg-[#fffdf8] px-4 py-3 text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-full bg-mascka-gold px-6 py-4 font-black text-mascka-deep shadow-gold transition hover:-translate-y-0.5 hover:bg-yellow-300">إرسال الطلب عبر واتساب</button>
+            <p class="text-center text-[11px] leading-5 text-gray-400">بالضغط على إرسال سيتم فتح واتساب برسالة تحتوي على بيانات الطلب.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment details -->
+    <section class="mx-auto max-w-7xl px-5 py-14 md:px-8">
+      <div class="rounded-3xl border border-[#e9e1cd] bg-white p-7 shadow-soft md:flex md:items-center md:justify-between md:px-10">
+        <div>
+          <span class="text-sm font-extrabold text-mascka-gold2">PAYMENT METHODS</span>
+          <h2 class="mt-1 text-2xl font-black text-mascka-green">طرق الدفع</h2>
+          <p class="mt-2 text-sm text-gray-500">تُؤكد تفاصيل الدفع عند التواصل وإتمام الطلب.</p>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3 md:mt-0">
+          <div class="rounded-2xl bg-mascka-cream px-5 py-4"><b class="block text-mascka-green">إنستا باي</b><span class="text-sm text-gray-600" dir="ltr">01154620354</span></div>
+          <div class="rounded-2xl bg-mascka-cream px-5 py-4"><b class="block text-mascka-green">فودافون كاش</b><span class="text-sm text-gray-600">التفاصيل عبر واتساب</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-mascka-deep text-white">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 py-9 text-center md:flex-row md:px-8 md:text-right">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="logo.png" alt="شعار مسكه" class="h-12 w-12 rounded-full border border-mascka-gold/70 object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="hidden h-12 w-12 place-items-center rounded-full border border-mascka-gold text-lg font-black text-mascka-gold">م</span>
+        <span><b class="block text-xl font-black text-mascka-gold">مسكه</b><small class="text-white/60">المخمريات</small></span>
+      </a>
+      <p class="text-sm text-white/60">رائحتك.. حكايتك. جميع الحقوق محفوظة © <span id="year"></span> مسكه</p>
+      <a href="https://wa.me/249913087377" target="_blank" rel="noopener" class="rounded-full border border-mascka-gold/50 px-5 py-2 text-sm font-bold text-mascka-gold transition hover:bg-mascka-gold hover:text-mascka-deep">تواصل معنا</a>
+    </div>
+  </footer>
+
+  <script>
+    const orderSection = document.getElementById('order');
+    const productSelect = document.getElementById('product');
+
+    // Smoothly take every order/quote button to the form and preselect its product.
+    document.querySelectorAll('[data-product]').forEach((button) => {
+      button.addEventListener('click', () => {
+        productSelect.value = button.dataset.product;
+        orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => document.getElementById('customerName').focus({ preventScroll: true }), 550);
+      });
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const product = productSelect.value;
+      const quantity = document.getElementById('quantity').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!name || !phone || !product) return;
+
+      const message = [
+        'السلام عليكم، أرغب في طلب مخمرية من مسكه.',
+        `الاسم: ${name}`,
+        `رقم الهاتف: ${phone}`,
+        `نوع المخمرية: ${product}`,
+        `الكمية: ${quantity}`,
+        notes ? `ملاحظات: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      const whatsappUrl = 'https://wa.me/249913087377?text=' + encodeURIComponent(message);
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileNav.classList.toggle('menu-open', !expanded);
+      mobileNav.classList.toggle('hidden', expanded);
+    });
+    mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mobileNav.classList.add('hidden');
+      mobileNav.classList.remove('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
